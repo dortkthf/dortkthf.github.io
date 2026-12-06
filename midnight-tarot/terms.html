@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>미드나잇 타로 이용약관 / Terms of Use</title>
+<link rel="stylesheet" href="../privacy.css" />
+</head>
+<body>
+
+<div class="langbar">
+  <select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select>
+</div>
+<main id="content">
+<section lang="ko" dir="ltr" hidden>
+<h1>미드나잇 타로 · 이용약관</h1>
+<p class="meta"><span>시행일: 2026년 12월 6일</span><span>문의: <a href="mailto:dortkthf@gmail.com">dortkthf@gmail.com</a></span><span><a href="privacy.html">개인정보처리방침</a></span></p>
+<h2>서비스</h2>
+<p>미드나잇 타로는 정통 타로, 오늘의 카드, 별자리 운세, 정통 사주 풀이를 무료로 보는 앱이에요. 결제하는 상품은 없어요.</p>
+<p>풀이는 재미와 스스로를 돌아보기 위한 것이에요. 정해진 미래를 알려 주지 않고, 건강·법률·돈에 관한 중요한 결정은 전문가와 상의해 주세요.</p>
+<h2>타로권과 운세권</h2>
+<p>정통 타로 한 번에 타로권 1장, 별자리 운세나 정통 사주 한 번에 운세권 1장을 써요. 같은 날 같은 생일로 다시 보는 별자리 운세·정통 사주는 다시 쓰지 않아요. 오늘의 카드는 언제나 무료예요.</p>
+<p>권은 카드를 다 뽑았을 때 빠지고, 중간에 나가면 그대로 남아요.</p>
+<p>처음 앱을 켜면 타로권 2장과 운세권 2장을 드려요. 그 뒤에는 짧은 보상형 광고를 끝까지 보면 타로권 1장과 운세권 1장을 받아요.</p>
+<p>타로권과 운세권은 앱 안에서만 쓰는 이용권이에요. 돈으로 사거나 팔 수 없고, 현금이나 다른 상품으로 바꿀 수 없어요.</p>
+<h2>기록</h2>
+<p>타로권, 운세권, 리딩 기록, 입력한 생일은 지금 쓰는 기기에만 보관해요. 다른 기기로 저절로 옮겨지지 않고, 앱이나 앱의 저장 데이터를 지우면 되찾을 수 없어요.</p>
+<h2>광고</h2>
+<p>광고는 Google AdMob 보상형 광고만 나와요. 광고를 끝까지 보지 않으면 보상을 받지 못해요.</p>
+</section>
+<section lang="en" dir="ltr" hidden>
+<h1>Midnight Tarot · Terms of Use</h1>
+<p class="meta"><span>Effective December 6, 2026</span><span>Contact: <a href="mailto:dortkthf@gmail.com">dortkthf@gmail.com</a></span><span><a href="privacy.html">Privacy Policy</a></span></p>
+<h2>The Service</h2>
+<p>Midnight Tarot is a free app for Classic Tarot readings, the Card of the Day, star sign horoscopes and Saju (Korean Four Pillars) readings. There is nothing to buy.</p>
+<p>Readings are for entertainment and self-reflection. They don't predict a fixed future. For important decisions about health, legal matters or money, please talk to a qualified professional.</p>
+<h2>Tarot Passes and Fortune Passes</h2>
+<p>Each Classic Tarot reading uses one Tarot pass, and each horoscope or Saju reading uses one Fortune pass. Viewing the same horoscope or Saju reading again on the same day, for the same birthday, is free. The Card of the Day is always free.</p>
+<p>A pass is used only once all your cards are drawn. If you leave partway through, you keep it.</p>
+<p>New users get two Tarot passes and two Fortune passes. After that, watching a short rewarded ad to the end gives you one Tarot pass and one Fortune pass.</p>
+<p>Passes can only be used inside the app. They can't be bought or sold, and they can't be exchanged for cash or anything else.</p>
+<h2>Your Data</h2>
+<p>Your passes, past readings and the birthday you enter are stored only on the device you're using. They don't move to other devices, and they can't be recovered if you delete the app or its data.</p>
+<h2>Ads</h2>
+<p>The app shows only Google AdMob rewarded ads. If you don't watch an ad to the end, you won't receive the reward.</p>
+</section>
+</main>
+
+<!--
+  미드나잇 타로(com.chulsapyo.midnighttarot)의 이용약관이에요(2026-12-06, 기타리스트 terms.html과 같은 틀).
+  앱이 지원하는 한국어·영어 두 언어예요. 타로권 규칙은 tarrot/src/tickets.ts와 같아요.
+-->
+<script>
+  const select = document.getElementById('lang');
+  const codes = [...select.options].map((o) => o.value);
+  const pick = (code) => {
+    document.querySelectorAll('#content > section').forEach((s) => (s.hidden = s.lang !== code));
+    document.documentElement.lang = code;
+    select.value = code;
+  };
+  const wanted = (new URLSearchParams(location.search).get('lang') || navigator.language || 'ko').slice(0, 2).toLowerCase();
+  pick(codes.includes(wanted) ? wanted : 'en');
+  select.addEventListener('change', () => pick(select.value));
+</script>
+
+</body>
+</html>
